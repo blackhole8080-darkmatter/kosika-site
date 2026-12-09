@@ -40,6 +40,14 @@ what happened without asking a model anything.
 
 ![The film](shots/site-film.jpg)
 
+## Pages
+
+`pages/` holds live pages from Kosika's development (anatomy, Kosi on phones,
+the Brain network, the AI scorecard, Kosika Software), first published as
+Claude artifacts and copied here on 9 December 2026. Each page carries a note
+in its corner saying what Kosika made, what is plain JavaScript, and what is
+not done or untested. `pages/index.html` lists them.
+
 ## The gallery
 
 **<https://blackhole8080-darkmatter.github.io/kosika-site/gallery/>** shows

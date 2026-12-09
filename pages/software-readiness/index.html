@@ -1,0 +1,212 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kosika Software Readiness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one chalkboard column, film strip of evidence first, then the pipeline, the gaps by area, the milestones. Single dark look on purpose: it is the Kosika chalkboard. */
+:root{
+  --board:#07080c; --chalk:#f1eee6; --dust:#9a98a2; --faint:#26272d; --amber:#f5b13d; --ok:#5fd39a; --bad:#ff6b6b;
+  --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+body{background:var(--board);color:var(--chalk);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:64px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:1.6rem;margin-bottom:14px}
+h3{font-size:1.05rem}
+p{margin:0;max-width:66ch}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.dim{color:var(--dust)}
+.hero{display:grid;gap:22px}
+.film{border:1px solid var(--faint);border-radius:10px;overflow:hidden;background:var(--board)}
+.film video,.film img{display:block;width:100%;height:auto}
+.cap{font-size:.85rem;color:var(--dust);padding:10px 14px;border-top:1px solid var(--faint)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--faint);border:1px solid var(--faint);border-radius:10px;overflow:hidden}
+.num{background:var(--board);padding:18px;display:grid;gap:4px;min-width:0}
+.num b{font-family:var(--mono);font-weight:500;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.num span{font-size:.85rem;color:var(--dust)}
+.num.hot b{color:var(--amber)}
+.scroll{overflow-x:auto}
+.pipe svg{display:block;min-width:900px;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:.85rem;color:var(--dust);margin-top:10px}
+.key i{display:inline-block;width:22px;height:0;border-top:2px solid var(--chalk);vertical-align:middle;margin-right:6px}
+.key i.part{border-top-style:dashed}
+.key i.miss{border-top-color:var(--faint)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.area{border:1px solid var(--faint);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.area ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.area li::marker{color:var(--dust)}
+.tag{font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.done{color:var(--ok)}
+.tag.next{color:var(--amber)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--faint);vertical-align:top}
+th{font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dust)}
+td:first-child{font-family:var(--mono);color:var(--amber);white-space:nowrap}
+.ask{border:1px solid var(--amber);border-radius:10px;padding:20px;display:grid;gap:8px}
+a{color:var(--amber)}
+code{font-family:var(--mono);font-size:.88em}
+@media (prefers-reduced-motion:reduce){video{display:none}}
+</style>
+
+<div class="wrap">
+
+<section class="hero">
+  <div class="kicker">Kosika Software · first look · 1 Dec 2026</div>
+  <h1>Kosika can already rig a figure and make it walk. It cannot make an anime yet.</h1>
+  <p class="dim">I built a small test entirely in Kosika: an 11-part figure on a skeleton, a walk cycle, a perspective camera, drawn in the Kosika chalkboard look. It works. Then I measured where it breaks, so the plan below starts from real limits instead of guesses.</p>
+  <div class="film">
+    <video src="walk.mp4" poster="f-05.png" autoplay muted loop playsinline aria-label="A white-line figure walking on a grid floor, made in Kosika"></video>
+    <div class="cap">examples/software/rig.kos: 24 frames, one second of walking at 24 fps. The frames were drawn by Kosika; the video file was stitched by ffmpeg, because Kosika has no video export yet.</div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">What I measured</div>
+  <h2>The test, in numbers</h2>
+  <div class="nums">
+    <div class="num"><b>29 s</b><span>to draw 1 second of animation (24 frames) on the Go engine</span></div>
+    <div class="num hot"><b>~750×</b><span>slower than the same maths in browser JavaScript (about 1,300 vs about 1,000,000 points a second)</span></div>
+    <div class="num"><b>1,000,000</b><span>function calls is the most one run may make. 24 frames of a stick figure already lands close to it.</span></div>
+    <div class="num"><b>3 tests</b><span>in Designs already fail on <code>studio</code> because they pass the 10,000-call test budget</span></div>
+  </div>
+  <p class="dim" style="margin-top:14px">For scale: a 24-minute episode is about 34,560 frames. At today's speed, even this stick figure would take over 11 hours, with no shading, no hidden lines and no pixels.</p>
+</section>
+
+<section class="pipe">
+  <div class="kicker">The film pipeline</div>
+  <h2>Where Kosika stands at each step</h2>
+  <div class="scroll">
+  <svg viewBox="0 0 1000 250" role="img" aria-label="Ten film pipeline steps from script to edit, each marked as present, partly present or missing in Kosika">
+    <g fill="none" stroke="#f1eee6" stroke-width="1.4" font-family="Inter, sans-serif">
+      <path d="M95 90H115M195 90H215M295 90H315M395 90H415M495 90H515M595 90H615M695 90H715M795 90H815M895 90H915" stroke="#9a98a2"/>
+      <g>
+        <rect x="15" y="60" width="80" height="60" rx="8"/>
+        <rect x="115" y="60" width="80" height="60" rx="8" stroke-dasharray="5 4"/>
+        <rect x="215" y="60" width="80" height="60" rx="8" stroke-dasharray="5 4"/>
+        <rect x="315" y="60" width="80" height="60" rx="8"/>
+        <rect x="415" y="60" width="80" height="60" rx="8" stroke-dasharray="5 4"/>
+        <rect x="515" y="60" width="80" height="60" rx="8" stroke="#26272d"/>
+        <rect x="615" y="60" width="80" height="60" rx="8" stroke="#f5b13d" stroke-dasharray="5 4"/>
+        <rect x="715" y="60" width="80" height="60" rx="8" stroke="#26272d"/>
+        <rect x="815" y="60" width="80" height="60" rx="8" stroke-dasharray="5 4"/>
+        <rect x="915" y="60" width="80" height="60" rx="8" stroke="#26272d"/>
+      </g>
+      <g fill="#f1eee6" stroke="none" font-size="13" text-anchor="middle">
+        <text x="55" y="95">Script</text><text x="155" y="88">Story-</text><text x="155" y="104">board</text>
+        <text x="255" y="95">Model</text><text x="355" y="95">Rig</text><text x="455" y="95">Animate</text>
+        <text x="555" y="88" fill="#9a98a2">Light &amp;</text><text x="555" y="104" fill="#9a98a2">shade</text>
+        <text x="655" y="88" fill="#f5b13d">Ink</text><text x="655" y="104" fill="#f5b13d">lines</text>
+        <text x="755" y="95" fill="#9a98a2">Effects</text>
+        <text x="855" y="88">Render</text><text x="855" y="104">frames</text>
+        <text x="955" y="88" fill="#9a98a2">Edit &amp;</text><text x="955" y="104" fill="#9a98a2">sound</text>
+      </g>
+      <g fill="#9a98a2" stroke="none" font-size="11" text-anchor="middle">
+        <text x="55" y="145">Agents write</text><text x="55" y="160">text well</text>
+        <text x="155" y="145">Designs can</text><text x="155" y="160">draw scenes</text>
+        <text x="255" y="145">maths shapes,</text><text x="255" y="160">no editing</text>
+        <text x="355" y="145">bones work</text><text x="355" y="160">(this test)</text>
+        <text x="455" y="145">keyframes,</text><text x="455" y="160">no timeline</text>
+        <text x="555" y="145">no toon</text><text x="555" y="160">shading</text>
+        <text x="655" y="145">chalkboard,</text><text x="655" y="160">no hidden lines</text>
+        <text x="755" y="145">no smoke, fire,</text><text x="755" y="160">speed lines</text>
+        <text x="855" y="145">SVG only,</text><text x="855" y="160">~1.2 s a frame</text>
+        <text x="955" y="145">no video,</text><text x="955" y="160">no audio</text>
+      </g>
+      <g stroke="#f5b13d" stroke-width="1.2"><path d="M615 200C640 225 670 225 695 200"/></g>
+      <text x="655" y="240" fill="#f5b13d" stroke="none" font-size="12" text-anchor="middle">the look you want lives here</text>
+    </g>
+  </svg>
+  </div>
+  <div class="key"><span><i></i>works today</span><span><i class="part"></i>partly there</span><span><i class="miss"></i>missing</span></div>
+  <p class="dim" style="margin-top:16px">The films you named mix 3D bodies with hand-drawn ink lines, flat bold shading and print-style dots. That look is mostly made in the "light and shade" and "ink lines" steps, which is good news: Kosika's line drawing is its strongest art skill already. We would aim at an original scene in that kind of style, not copy either film.</p>
+</section>
+
+<section>
+  <div class="kicker">What has to change</div>
+  <h2>Upgrades by area</h2>
+  <div class="areas">
+    <div class="area">
+      <h3>Kosika Software (new)</h3>
+      <ul>
+        <li><b>Scene files in Kosika:</b> meshes, bones, cameras, lights and keyframes as typed records, so agents write scenes as code.</li>
+        <li><b>A 3D viewport</b> in Studio that draws on the laptop's own graphics chip (WebGL), with orbit, select and move. Kosika describes; the GPU draws.</li>
+        <li><b>Toon shading + ink outlines:</b> the chalkboard by default, colour when asked, plus halftone dots.</li>
+        <li><b>Timeline:</b> play, scrub, keys per joint, shots and cameras.</li>
+        <li><b>Export:</b> frames to MP4, and glTF in and out so Blender models can be used.</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Kosika maths</h3>
+      <ul>
+        <li>Vectors, matrices and quaternions as real std types (today each file writes its own).</li>
+        <li>Curves: Bézier and splines for motion paths and easing.</li>
+        <li>Inverse kinematics, so "put the hand on the sword" moves the whole arm.</li>
+        <li>Mesh tools: normals, subdivide, extrude, mirror, and hidden-line removal.</li>
+        <li>Noise for wind, hair, fire and camera shake.</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Kosika Designs and canvas</h3>
+      <ul>
+        <li>Kosika chalkboard as the standard look <span class="tag done">done · PR #57</span></li>
+        <li>Canvas upgrade: layers, a time scrubber and a 3D panel inside the one canvas.</li>
+        <li>A storyboard board: shots drawn as chalkboard sketches before anything is modelled.</li>
+        <li>Turn the still 3D maths drawings into posable models with bones.</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Kosika AI (agents, Brain, models)</h3>
+      <ul>
+        <li>A film crew of agents that work together: Writer, Storyboard, Modeller, Rigger, Animator, Critic.</li>
+        <li>Agents write scene code, never pixels; code checks every pose and frame.</li>
+        <li>The Critic needs eyes: a free vision model that compares a rendered frame with the shot list.</li>
+        <li>A shared shot board in Brain memory, so agents hand work to each other and remember what each shot needs.</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Platform and engine</h3>
+      <ul>
+        <li>Hot maths (projection, matrices, meshes) as built-in Go functions: the 750× gap shrinks here.</li>
+        <li>Raise or rethink the 1,000,000-call ceiling and the 10,000-call test budget for render work. <span class="tag next">needs your yes</span></li>
+        <li>Long renders run overnight or in the cloud, saved shot by shot so a sleeping laptop loses nothing.</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Kosika Studio</h3>
+      <ul>
+        <li>You mentioned Studio problems. I can't see your laptop from here, so tell me which ones you hit, or let me check through Remote Control.</li>
+        <li>Known from before: Coders page backlog of waiting changes, and the Home cards when narrow (fixed in #49).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Milestones</div>
+  <h2>A path from one walk to an anime scene</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Step</th><th>What you would see</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td>A 10-second original chalkboard short: a character walks in, stops, looks up. Drawn on the GPU from a Kosika scene file, exported to MP4.</td><td>Scene files, viewport, timeline, hidden lines, video export</td></tr>
+      <tr><td>M2</td><td>The same character in colour with flat toon shading, ink outlines and one camera move, about 30 seconds.</td><td>Shading, cameras, IK, glTF</td></tr>
+      <tr><td>M3</td><td>An original one-minute scene with two characters in a comic-book look: halftone dots, animating on twos, speed lines, sound.</td><td>The style you described, effects, audio</td></tr>
+      <tr><td>M4</td><td>The agent crew makes a scene from a written script, and the Critic sends shots back until they match.</td><td>Agents collaborating, measured like the coder scorecard</td></tr>
+      <tr><td>Later</td><td>Episodes. This needs many shots, many characters and a lot of render time; a laptop without a GPU card will be the slowest part.</td><td>Scale</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="kicker">Done today</div>
+  <p><a href="https://github.com/blackhole8080-darkmatter/kosika/pull/57">kosika PR #57</a> makes the Kosika chalkboard the default Designs look and adds the walking-rig test. One change to check: drawings no longer switch to black lines in the light theme unless you ask for "black lines" or "auto". The old green chalk look is now called Slate.</p>
+</section>
+
+</div>
+
+<!-- kosika-update-note --><details class="kz-note" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;max-width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#050507;color:#d9d5cc;border:1px solid rgba(245,177,61,.6);border-radius:12px;font:12.5px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 12px;box-shadow:0 0 22px rgba(245,177,61,.18);text-align:left"><summary style="cursor:pointer;color:#f5b13d;font-weight:600;list-style:revert">Update 9 Dec 2026 · what made this page</summary><p style="margin:6px 0 0"><b style="color:#fff">Made by:</b> this page is hand-written HTML. The walk test and its timings are real Kosika runs from 1 Dec 2026; the video was stitched by ffmpeg.</p><p style="margin:6px 0 0"><b style="color:#fff">Since this page:</b> Kosika Software got its first shorts, a comic and a painted look, a Studio editor, IK and faces (kosika #58 to #72). On 3 Dec the focus moved to 2D anime: painted worlds, puppets, swords, story light, movement, directed shots and strong bodies (#81 to #93, the duel rated 8 out of 10 by Claude). A 3D anatomy body followed (#113, #115, #117).</p><p style="margin:6px 0 0"><b style="color:#fff">Not done or untested:</b> Kosika still has no video export of its own, and the 3D film work is parked.</p></details></body></html>
