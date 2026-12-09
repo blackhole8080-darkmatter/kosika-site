@@ -38,7 +38,7 @@ if [ ! -f "$here/engine/web-llm.js" ] || ! grep -q "$WEBLLM_VERSION" "$here/engi
 fi
 
 echo "3/5  the programs: Kosi, the agents and the Explainer"
-node - "$here" "$AGENTS" "$DESIGNS" <<'EOF'
+KOSIKA_DIR="$KOSIKA" node - "$here" "$AGENTS" "$DESIGNS" <<'EOF'
 const fs = require("fs"), path = require("path");
 const [here, agents, designs] = process.argv.slice(2);
 const kos = (dir) => Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith(".kos")).map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]));
@@ -53,12 +53,41 @@ for (const name of ["study", "coach", "notebook", "router", "ai"]) {
   // Kosika AI reads formulas and draws curves in Kosika itself: many small steps.
   if (name === "ai") programs[name].maxCalls = 400000;
 }
+// Kosi's orb page (app/orb.html): the front door's own programs from kosika,
+// one entry per tool, run in this app's engine instead of Studio's server.
+const front = path.join(process.env.KOSIKA_DIR, "examples", "front_door");
+if (fs.existsSync(path.join(front, "front_door.kos"))) {
+  const files = kos(front);
+  delete files["kosi_orb.kos"]; // the orb's body is computed by the page itself
+  for (const [name, main] of [["door", "front_door.kos"], ["door_designs", "front_designs.kos"], ["door_code", "front_code.kos"], ["door_caps", "front_caps.kos"]]) {
+    programs[name] = { main, files, memory: name === "door", maxCalls: 1000000 };
+  }
+}
 // A program that declares no model is run without one: the engine refuses
 // a model it was given but has no use for.
 for (const p of Object.values(programs)) p.models = Object.values(p.files).some((t) => /^model\s|^import "std\/designs/m.test(t));
 fs.writeFileSync(path.join(here, "programs.json"), JSON.stringify(programs));
 console.log("     " + Object.keys(programs).join(", "));
 EOF
+
+# Kosi's orb page, from kosika's front door: the in-page engine is the app's own,
+# and app/orb-shim.js answers what Studio's server answers on the laptop.
+if [ -f "$KOSIKA/examples/front_door/kosi_kosika.html" ]; then
+  node - "$KOSIKA/examples/front_door/kosi_kosika.html" "$here/orb.html" <<'EOF'
+const fs = require("fs");
+const [from, to] = process.argv.slice(2);
+let html = fs.readFileSync(from, "utf8");
+const runner = '<script src="/wasm_exec.js"></script>';
+if (!html.includes(runner)) { console.error("kosi_kosika.html no longer loads /wasm_exec.js: update build.sh"); process.exit(1); }
+html = html.replace(runner, '<script src="engine/wasm_exec.js"></script>\n<script src="orb-shim.js"></script>');
+html = html.replace("</title>", '</title>\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">');
+const at = html.lastIndexOf("</body>");
+const back = '<a href="./" style="position:fixed;left:14px;bottom:14px;z-index:60;font:12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px;text-decoration:none">Kosika app</a>\n';
+html = at >= 0 ? html.slice(0, at) + back + html.slice(at) : html + back;
+fs.writeFileSync(to, html);
+console.log("     orb.html from kosi_kosika.html");
+EOF
+fi
 
 echo "4/5  the app's look, made by Kosika Designs (look.kos)"
 tmpbin="$(mktemp -d)"
