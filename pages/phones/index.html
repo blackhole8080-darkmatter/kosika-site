@@ -1,0 +1,224 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>How Kosika Reaches Phones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; a two-lane "laptop ↔ phone" sequence that steps through one real command */
+:root{
+  --bg:#f6f5fb; --panel:#ffffff; --fg:#1b1838; --muted:#5d5980; --line:#dcd9ec;
+  --indigo:#4b3fc4; --indigo-soft:#e9e6ff; --amber:#c27a07; --amber-soft:#fff1d6;
+  --ok:#1f8a5b; --no:#c03a3a;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e0c1f; --panel:#17142f; --fg:#ece9ff; --muted:#a29dc8; --line:#2c2852;
+  --indigo:#9d93ff; --indigo-soft:#262150; --amber:#ffb53d; --amber-soft:#3a2a0d; --ok:#4fd39a; --no:#ff7a7a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0c1f; --panel:#17142f; --fg:#ece9ff; --muted:#a29dc8; --line:#2c2852;
+  --indigo:#9d93ff; --indigo-soft:#262150; --amber:#ffb53d; --amber-soft:#3a2a0d; --ok:#4fd39a; --no:#ff7a7a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,7vw,3rem)}
+h2{font-size:1.5rem}
+h3{font-size:1.05rem}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--indigo-soft);color:var(--fg);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.cmd{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre;font-size:.86rem}
+/* the layers */
+.stack{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.layer b{font-family:var(--display);color:var(--indigo)}
+.layer span{min-width:0}
+@media (max-width:520px){.layer{grid-template-columns:1fr;gap:2px}}
+/* sequence */
+.seq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.lanes{display:grid;grid-template-columns:1fr 46px 1fr;gap:0;align-items:stretch}
+.lane-h{font-family:var(--display);font-weight:700;text-align:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.lane-h small{display:block;font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.7rem}
+.wire{display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.step{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center}
+.step button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:.86rem;line-height:1.35;min-width:0}
+.step button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.step .num{font-family:var(--mono);color:var(--muted);font-size:.72rem;display:block}
+.step.l button{grid-column:1}.step.r button{grid-column:3}
+.step .arrow{grid-column:2;text-align:center;color:var(--line);font-family:var(--mono)}
+.step.on button{background:var(--indigo-soft);border-color:var(--indigo)}
+.step.on .arrow{color:var(--amber)}
+.step.r .arrow{grid-column:2;grid-row:1}
+.detail{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.detail h3{color:var(--indigo)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.ctrl button:focus-visible{outline:2px solid var(--amber)}
+.ctrl button.primary{background:var(--amber);color:#1b1206;border-color:var(--amber)}
+.guard{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--amber-soft);color:var(--fg);border:1px solid var(--amber)}
+/* lists */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card h3{color:var(--indigo)}
+.card p{font-size:.92rem;color:var(--muted)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:.82rem}
+.loop span{padding:4px 10px;border-radius:999px;background:var(--indigo-soft);border:1px solid var(--line)}
+.loop i{color:var(--amber);font-style:normal}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.85rem}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.later{color:var(--amber);font-weight:600}
+ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:no-preference){.step button,.step .arrow{transition:background .2s,border-color .2s,color .2s}}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="eyebrow">Kosika network · phones</div>
+  <h1>How Kosika reaches your phone</h1>
+  <p class="lede">Every step of what happens when you type one Kosika phone command, who checks what, and how an agent would use the same road to do work for you.</p>
+  <div class="cmd">kos phone ask pixel battery</div>
+</header>
+
+<section>
+  <div class="eyebrow">1 · The parts</div>
+  <h2>Four layers, one program</h2>
+  <p>The program you installed in iSH, <code>kos</code> (kosika-native), holds all four layers. The same file, built for each device, runs on the laptop, Android and iPhone.</p>
+  <div class="stack">
+    <div class="layer"><b>Language</b><span><code>.kos</code> files: records, workflows, agents, tests. The checker refuses a program it can't prove safe to run.</span></div>
+    <div class="layer"><b>Engine</b><span>Runs the program: <code>kos test</code>, <code>kos run</code>. Each step is written to a trace, and a step that changes the world stops for your approval.</span></div>
+    <div class="layer"><b>Agents</b><span>Workflows that ask a model to think, using the Brain loop: sense, recall, think, check, act, learn.</span></div>
+    <div class="layer"><b>Network</b><span>New: <code>kos phone</code>. Devices pair once, then exchange signed, sealed messages that both sides log.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">2 · Pairing, once</div>
+  <h2>How two devices come to trust each other</h2>
+  <ol class="plain">
+    <li><b>The phone shows a code.</b> <code>kos phone node</code> prints something like <code>KPF7-B28G</code>. It works once, for 5 minutes.</li>
+    <li><b>They swap keys.</b> Each side sends its lasting <em>signing key</em> (Ed25519, its identity) and a one-off <em>exchange key</em> (X25519).</li>
+    <li><b>They make a shared secret.</b> X25519 gives both sides the same secret, and nobody listening on the Wi-Fi can work it out. It is mixed with your code and everything both sides said (HKDF), which gives the <em>shared key</em>.</li>
+    <li><b>They prove it.</b> Each side sends a short proof made with the shared key. A wrong code fails the proof and uses the code up, so a guesser gets one try.</li>
+    <li><b>You compare.</b> Both screens show the same fingerprint, for example <code>D419 61CD 5047</code>. If they match, nobody sat in the middle.</li>
+  </ol>
+  <p class="lede" style="font-size:.95rem">Kept on each device in <code>~/.kosika/phone/</code>: its own signing key, which never leaves the device; each paired device's public key and shared key; and one log per device.</p>
+</section>
+
+<section>
+  <div class="eyebrow">3 · One command, every step</div>
+  <h2>Life of <code>phone ask pixel battery</code></h2>
+  <p>Tap a step, or use Next.</p>
+  <div class="seq">
+    <div class="lanes">
+      <div class="lane-h">Laptop<small>the hub, asks</small></div>
+      <div class="wire" aria-hidden="true">⇄</div>
+      <div class="lane-h">Phone<small>the node, answers</small></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="detail" aria-live="polite">
+      <div class="eyebrow" id="d-n"></div>
+      <h3 id="d-t"></h3>
+      <p id="d-b"></p>
+      <div id="d-g"></div>
+    </div>
+    <div class="ctrl">
+      <button id="prev" type="button">‹ Back</button>
+      <button id="next" type="button" class="primary">Next ›</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">4 · Agents on the same road</div>
+  <h2>How a Kosika agent would run commands for you</h2>
+  <p>An agent doesn't get a remote control. It gets the same <code>phone</code> road you use, as one more tool, and every rule above still holds. The agent runs its Brain loop, and only the <b>act</b> step touches the phone.</p>
+  <div class="loop" aria-label="Brain loop">
+    <span>sense</span><i>→</i><span>recall</span><i>→</i><span>think</span><i>→</i><span>check</span><i>→</i><span>act</span><i>→</i><span>learn</span>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Sense</h3><p>Reads what it's allowed to: your message, and senses you granted with <code>always</code> (battery, Wi-Fi).</p></div>
+    <div class="card"><h3>Recall</h3><p>Looks in its memories: your deadlines, what worked last time, your preferences.</p></div>
+    <div class="card"><h3>Think</h3><p>A model writes a plan as typed steps, e.g. <code>do notify "Revise graphs" at 18:00</code>. It's only a proposal.</p></div>
+    <div class="card"><h3>Check</h3><p>Code checks the plan, not the model. Only listed actions, with checked arguments, within the run limit. Anything else is refused.</p></div>
+    <div class="card"><h3>Act</h3><p>Each action goes through <code>phone do</code>. The phone asks you yes. A refusal comes back as "refused", and the agent never claims it was done.</p></div>
+    <div class="card"><h3>Learn</h3><p>The signed log is its memory of what really happened, so it learns from facts, not from what it hoped happened.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">5 · Where we can go next</div>
+  <h2>A better road: the phone calls out</h2>
+  <p>Today the laptop has to reach the phone, which only works on the same Wi-Fi. Your iPhone can't receive connections from outside, so I can't reach it from the cloud.</p>
+  <p>The better design turns this around. The phone opens the connection itself, to a free mailbox (a relay), and collects requests waiting for it. The relay only ever sees sealed messages it can't read or forge. That gives:</p>
+  <ol class="plain">
+    <li><b>Reach anywhere:</b> laptop, cloud agent or a second phone can all leave requests, and the phone picks them up on any network.</li>
+    <li><b>iPhone as a worker:</b> in iSH it could run <code>kos run</code> and <code>kos test</code> jobs that an agent sends, after your yes.</li>
+    <li><b>Same safety:</b> pairing, signatures, yes-before-acting and both logs stay the same. Only how messages travel changes.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">6 · What runs where</div>
+  <h2>Today, per device</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Can it…</th><th>Laptop</th><th>Android (Termux)</th><th>iPhone (iSH)</th></tr></thead>
+    <tbody>
+      <tr><td>Run and test <code>.kos</code> programs</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes, works now</td></tr>
+      <tr><td>Ask other devices (hub)</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+      <tr><td>Answer asks: battery, location…</td><td class="no">n/a</td><td class="yes">yes, with Termux:API</td><td class="no">no, Apple blocks it</td></tr>
+      <tr><td>Do: notify, speak, vibrate…</td><td class="no">n/a</td><td class="yes">yes, asks you each time</td><td class="later">later, via Shortcuts</td></tr>
+      <tr><td>Tap, swipe, type</td><td class="no">n/a</td><td class="yes">yes, via adb from laptop</td><td class="no">no</td></tr>
+      <tr><td>Be reached from anywhere</td><td class="later">relay (next)</td><td class="later">relay (next)</td><td class="later">relay (next)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+const STEPS=[
+ {s:"l",t:"Read the command",b:"kos sees phone ask pixel battery. Battery must be one of the five known senses, or it stops here and nothing is sent.",g:"checked list"},
+ {s:"l",t:"Load who's who",b:"It loads its own signing key and the paired device called pixel: pixel's address, public key and shared key, and the last sequence numbers.",g:"only paired devices"},
+ {s:"l",t:"Write the request",b:"The body says {kind: ask, what: battery}. The next sequence number is added (say #7), so the phone can tell a fresh message from a replayed one.",g:"sequence number"},
+ {s:"l",t:"Seal and sign",b:"The body is sealed with AES-GCM using the shared key, so only the phone can read it. Then the whole envelope (from, to, #7, time, sealed body) is signed with the laptop's Ed25519 key.",g:"encrypted + signed"},
+ {s:"l",t:"Log it before sending",b:"A line goes into logs/pixel.jsonl holding the envelope, what it said, and the hash of the line before. Change any old line and the chain breaks.",g:"hash chain"},
+ {s:"l",t:"Send over Wi-Fi",b:"An HTTP POST to /msg at pixel's address, port 8794. Anyone on the Wi-Fi sees only a sealed blob.",g:"sealed on the wire"},
+ {s:"r",t:"Check it's really the laptop",b:"The phone finds the sender by key, checks the signature, checks the message was addressed to this phone, and that #7 is higher than the last one seen. A replayed or edited message is refused here.",g:"refuse if anything is off"},
+ {s:"r",t:"Open and log",b:"It opens the sealed body with the shared key and writes the same kind of hash-chained line into its own log.",g:"both sides keep proof"},
+ {s:"r",t:"Ask you",b:"“aryan-laptop asks to read its battery level. Allow? [y/N/always]”. No answer within 60 seconds counts as no. A sense can be granted 'always'. An action (notify, vibrate…) is asked about every time.",g:"your yes"},
+ {s:"r",t:"Run one fixed command",b:"On yes, it runs exactly termux-battery-status. There is no shell and no free text, only the command listed for that sense or action.",g:"no shell"},
+ {s:"r",t:"Seal and sign the reply",b:"The reply {status: done, re: #7, result: 87% charging} is sealed and signed with the phone's own key and its own sequence number, then logged.",g:"reply is proof too"},
+ {s:"l",t:"Check the reply, then show it",b:"The laptop checks the phone's signature, that it answers #7, and that it isn't a replay. Then it logs it and prints it. `kos phone log pixel --check` can re-prove the whole history at any time.",g:"checked both ways"}
+];
+const list=document.getElementById("steps");let at=0;
+STEPS.forEach((st,i)=>{
+  const li=document.createElement("li");li.className="step "+st.s;
+  const b=document.createElement("button");b.type="button";
+  b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span>'+st.t;
+  b.addEventListener("click",()=>show(i));
+  const a=document.createElement("span");a.className="arrow";a.textContent=(i===5?"──▶":i===10?"◀──":"·");a.setAttribute("aria-hidden","true");
+  if(st.s==="l"){li.append(b,a)}else{li.append(a,b)}
+  list.append(li);
+});
+function show(i){
+  at=Math.max(0,Math.min(STEPS.length-1,i));
+  [...list.children].forEach((li,k)=>li.classList.toggle("on",k===at));
+  const st=STEPS[at];
+  document.getElementById("d-n").textContent="Step "+(at+1)+" of "+STEPS.length+" · "+(st.s==="l"?"laptop":"phone");
+  document.getElementById("d-t").textContent=st.t;
+  document.getElementById("d-b").textContent=st.b;
+  document.getElementById("d-g").innerHTML='<span class="guard">'+st.g+'</span>';
+}
+document.getElementById("next").onclick=()=>show(at+1>=STEPS.length?0:at+1);
+document.getElementById("prev").onclick=()=>show(at-1);
+show(0);
+</script>
+
+<!-- kosika-update-note --><details class="kz-note" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;max-width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#050507;color:#d9d5cc;border:1px solid rgba(245,177,61,.6);border-radius:12px;font:12.5px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 12px;box-shadow:0 0 22px rgba(245,177,61,.18);text-align:left"><summary style="cursor:pointer;color:#f5b13d;font-weight:600;list-style:revert">Update 9 Dec 2026 · what made this page</summary><p style="margin:6px 0 0"><b style="color:#fff">Made by:</b> this explainer page is hand-written HTML and JavaScript. The terminal lines are real kos phone runs from 12 Nov 2026, with the phone side simulated on the same machine.</p><p style="margin:6px 0 0"><b style="color:#fff">Since this page:</b> the phone road itself has not changed. Kosika's phone app (on this site) runs the Go engine in WebAssembly and now shows Kosi's orb, run fully in the app's own engine. On the laptop, Kosi is now Kosika Studio's only window: a native Go window with no browser inside (kosika PRs #116 and #119, merged 9 Dec).</p><p style="margin:6px 0 0"><b style="color:#fff">Not done or untested:</b> the relay in section 5 (phone calls out) is not built. The native Kosi window has not been run on Windows yet.</p></details></body></html>

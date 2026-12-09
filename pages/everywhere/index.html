@@ -1,0 +1,285 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kosika Everywhere</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column; four pillars, then a proof wall (real screenshots + a real phone transcript), then sources and the road */
+:root{
+  --bg:#f6f5fb; --panel:#fff; --fg:#1b1838; --muted:#5d5980; --line:#dcd9ec;
+  --indigo:#4b3fc4; --indigo-soft:#e9e6ff; --amber:#b86f00; --amber-soft:#fff1d6;
+  --built:#1f8a5b; --built-soft:#e2f5ec; --next:#b86f00; --later:#6f6a96;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e0c1f; --panel:#17142f; --fg:#ece9ff; --muted:#a29dc8; --line:#2c2852;
+  --indigo:#9d93ff; --indigo-soft:#262150; --amber:#ffb53d; --amber-soft:#3a2a0d;
+  --built:#4fd39a; --built-soft:#12301f; --next:#ffb53d; --later:#a29dc8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0c1f; --panel:#17142f; --fg:#ece9ff; --muted:#a29dc8; --line:#2c2852;
+  --indigo:#9d93ff; --indigo-soft:#262150; --amber:#ffb53d; --amber-soft:#3a2a0d;
+  --built:#4fd39a; --built-soft:#12301f; --next:#ffb53d; --later:#a29dc8; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.4rem)}
+h2{font-size:1.55rem}
+h3{font-size:1.05rem}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch}
+code{font-family:var(--mono);font-size:.86em;background:var(--indigo-soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.pill{font-family:var(--mono);font-size:.7rem;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.built{color:var(--built)}.next{color:var(--next)}.later{color:var(--later)}
+/* hero: devices */
+.mesh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dev{padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-family:var(--display);font-weight:700}
+.dev small{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;color:var(--muted)}
+.dev.me{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.link{font-family:var(--mono);color:var(--muted)}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pillar h3{color:var(--indigo);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pillar ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.pillar li span{color:var(--muted)}
+/* proof */
+.proofs{display:flex;flex-direction:column;gap:22px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+figure .shot{max-height:520px;overflow:auto;border-bottom:1px solid var(--line);background:#0b0a16}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+figcaption .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+figcaption b{font-family:var(--display);font-size:1.02rem}
+figcaption p{color:var(--muted);font-size:.92rem}
+.proves{font-size:.88rem}
+.proves::before{content:"Proves: ";font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.term{font-family:var(--mono);font-size:.78rem;line-height:1.55;background:#0b0a16;color:#d9d5ff;padding:14px 16px;overflow-x:auto;white-space:pre;border-bottom:1px solid var(--line)}
+.term .ok{color:#4fd39a}.term .no{color:#ff8a8a}.term .q{color:#ffb53d}.term .dim{color:#8a85b3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+/* sources */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.84rem}
+td:first-child{font-family:var(--mono);color:var(--muted);width:2.2em;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.note{background:var(--amber-soft);border:1px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:.92rem}
+/* road */
+.road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.road li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.road li::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.road li:last-child::before{display:none}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:5px;margin-left:4px;border:2px solid currentColor;background:var(--bg)}
+.dot.built{background:currentColor}
+.road h3{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.road p{color:var(--muted);font-size:.92rem}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:16px">
+  <div class="eyebrow">Kosika vision · November 2026</div>
+  <h1>Kosika Everywhere</h1>
+  <p class="lede">One Kosika that lives on every device you own, sees with Designs, learns from the world's research, and thinks with models it trains itself. It moves between devices only with your yes.</p>
+  <div class="mesh" aria-label="Devices">
+    <div class="dev me">Laptop<small>code · models · memory</small></div><span class="link">⇄</span>
+    <div class="dev">Phone 1<small>senses · reminders</small></div><span class="link">⇄</span>
+    <div class="dev">Phone 2<small>runs programs</small></div>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">The vision</div>
+  <h2>Four abilities, one agent</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3>Network <span class="pill next">building</span></h3>
+      <ul>
+        <li>One agent, not one per device. <span>Kosi works wherever you are.</span></li>
+        <li>Devices call out to a free relay. <span>They reach each other on any network.</span></li>
+        <li>Handoff: start on the laptop, carry on from your phone.</li>
+        <li><b>Shared memory</b> that syncs as signed, encrypted log lines.</li>
+        <li>Later: <b>security skills</b>. Kosi audits its own network logs and flags anything strange.</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Eyes <span class="pill built">working</span></h3>
+      <ul>
+        <li>Every answer is drawn on a Designs canvas: mind maps, diagrams, moving pictures, tables.</li>
+        <li>Papers, books and art become one picture you can follow.</li>
+        <li>Facts are checked by Kosika code, not by the model. <span>Balanced equations, units, numbers from the text.</span></li>
+        <li>Next: a small free vision model reads figures and photos, and code checks what it read.</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Research <span class="pill built">started</span></h3>
+      <ul>
+        <li>A daily gather across the 10 sources below, in your chosen fields.</li>
+        <li>Each paper becomes a typed memory: claim, method, result, how strong the evidence is.</li>
+        <li>Weekly <b>proposal cards</b>: what to build in Kosika, the plan, benefits, risks, and how to test it.</li>
+        <li>Your yes or no teaches it what you value.</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Brain <span class="pill next">growing</span></h3>
+      <ul>
+        <li>Kosika's own virtual models, free and running on your devices.</li>
+        <li>A strict <b>plan language</b> inside Kosika. <span>It's easy for small models to learn, and the checker can prove a plan is safe.</span></li>
+        <li>Training data from Kosika's own signed logs. <span>Every approved, successful run becomes a lesson.</span></li>
+        <li>Code does the exact work. Models only propose.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">How we make it better</div>
+  <h2>Five upgrades to the plan</h2>
+  <div class="pillars">
+    <div class="pillar"><h3>Memory with proof</h3><p>Every memory points back to the log line or paper it came from. Kosi can say <em>why</em> it believes something, and anything it can't trace is forgotten.</p></div>
+    <div class="pillar"><h3>Evidence strength</h3><p>Research memories carry a strength level (one example, simulation, large measurement, reviewed). Proposals built on weak evidence say so clearly.</p></div>
+    <div class="pillar"><h3>A proving ground</h3><p>Every proposal must pass a test before you see it as "ready": a benchmark, a demo or a Designs picture of the result.</p></div>
+    <div class="pillar"><h3>Permission maps</h3><p>One page shows every device, what each agent may read or do there, and every yes you gave. You can revoke anything with one tap.</p></div>
+    <div class="pillar"><h3>Learn from refusals</h3><p>When you say no, that is training data too. The models learn what you would never approve and stop proposing it.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Proof</div>
+  <h2>What Kosika already does</h2>
+  <p class="lede" style="font-size:1rem">Real screenshots and output from Kosika runs, each marked with what it shows. Nothing on this wall is a mock-up.</p>
+  <div class="proofs">
+
+    <figure>
+      <div class="term"><span class="dim">$ kos phone pair 127.0.0.1 NQ57-N33U</span>
+Paired with pixel (id 5635684e941befb5) at 127.0.0.1:8794, as "pixel".
+Fingerprint D419 61CD 5047: the phone shows the same.
+<span class="dim">$ kos phone ask pixel battery</span>          <span class="q">phone: ? aryan-laptop asks to read its battery level. Allow? y</span>
+pixel: <span class="ok">done</span> (simulated)  { "percentage": 87, "status": "CHARGING" }
+<span class="dim">$ kos phone ask pixel location</span>         <span class="q">phone: Allow? n</span>
+pixel: <span class="no">refused</span> - the phone's person said no
+<span class="dim">$ kos phone do pixel open-url file:///etc/passwd</span>
+phone: <span class="no">url must be an http or https address</span>   <span class="dim">(stopped before sending)</span>
+<span class="dim">$ kos phone log pixel --check</span>
+<span class="ok">13 lines, chain whole, every signature and sealed body checks out.</span>
+<span class="dim">(phone side)</span> <span class="ok">13 lines, chain whole, every signature and sealed body checks out.</span></div>
+      <figcaption>
+        <div class="top"><b>Network: two devices, signed and asking yes</b><span class="pill built">ran today</span></div>
+        <p>Run on 12 Nov 2026 between two Kosika devices on one machine. The phone side was in simulate mode, so its answers are made up and marked "simulated". Also proven by 4 automated tests: a wrong code is used up, and replayed or edited messages are refused.</p>
+        <p class="proves">devices pair securely, the phone asks you, "no" really means no, and both logs prove what happened.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="term"><span class="dim">iPhone · iSH</span>
+<span class="dim">$ wget -qO- …/phone-preview/try.sh | sh</span>
+Kosika: running the tests in discrete_maths.kos...
+PASS  a power of the adjacency matrix counts walks
+PASS  matrices and vectors
+<span class="ok">6 passed, 0 failed</span></div>
+      <figcaption>
+        <div class="top"><b>Kosika running on your iPhone</b><span class="pill built">you ran it</span></div>
+        <p>The same Kosika engine, built for iSH, installed with one line and running tests on your phone.</p>
+        <p class="proves">Kosika runs on a phone with no laptop and no Python.</p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="shot"><img src="img/paper-visual.png" alt="A Kosika research digest page explaining an arXiv paper on consent in mobile medical apps with a mind map, key numbers, evidence strength, steps and a proposal card" loading="lazy"></div>
+      <figcaption>
+        <div class="top"><b>Research: a paper turned into a picture and a proposal</b><span class="pill built">research digest, Oct 2026</span></div>
+        <p>From an arXiv abstract, Kosika code laid out the mind map, pulled the numbers (69.15%, ≈93%, 10,000+ apps) and rated the evidence. The model only filled the parts marked "model". It ends with "What Kosika could take from this": a checker warning, waiting for your yes.</p>
+        <p class="proves">read, understand, visualise, and propose an improvement to Kosika.</p>
+      </figcaption>
+    </figure>
+
+    <div class="two">
+      <figure>
+        <div class="shot"><img src="img/dna-neuron.png" alt="Kosika Designs canvas drawing a DNA double helix with base pairs and step-by-step captions" loading="lazy"></div>
+        <figcaption>
+          <div class="top"><b>Eyes: life's machinery, drawn</b><span class="pill built">Designs</span></div>
+          <p>A turning DNA helix with real base pairs and a neuron firing, explained in four steps, in eight palettes including Dark Matter.</p>
+          <p class="proves">Kosika explains by drawing.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="img/photosynthesis-canvas.png" alt="Kosika Science canvas for photosynthesis: diagram, moving picture, balanced equation with atom counts and mass check, and a quiz" loading="lazy"></div>
+        <figcaption>
+          <div class="top"><b>Eyes and checks: photosynthesis</b><span class="pill built">Science canvas</span></div>
+          <p>A diagram, a moving picture, and the equation balanced by Kosika's own maths. 36 atoms before and after, and 372.144 g in and out.</p>
+          <p class="proves">pictures backed by checked facts.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure>
+      <div class="shot"><img src="img/kosika-without-python.png" alt="Terminal output showing Kosika running its own tests with Python hidden, then balancing Fe + O2, showing sodium on a periodic table, and converting units" loading="lazy"></div>
+      <figcaption>
+        <div class="top"><b>Independence: Kosika on its own</b><span class="pill built">31 Oct 2026</span></div>
+        <p>With Python hidden, the Go engine ran its own test suites (91 Designs tests passed), served Designs over the web, and answered chemistry, element and unit questions.</p>
+        <p class="proves">Kosika stands on its own engine, the same one now on your phone.</p>
+      </figcaption>
+    </figure>
+
+    <div class="two">
+      <figure>
+        <div class="shot"><img src="img/5-swarm-live.jpg" alt="Kosika Studio showing a writer and critic agent swarm taking turns, with each step listed" loading="lazy"></div>
+        <figcaption>
+          <div class="top"><b>Brain: agents working together</b><span class="pill built">Studio · swarm</span></div>
+          <p>A writer and a critic agent take turns on a local model, and Studio shows every step and tool call live.</p>
+          <p class="proves">many agents, every step visible.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="img/3-pause-asks-yes.jpg" alt="Kosika Studio assistant asking Allow once or Refuse before pausing a service" loading="lazy"></div>
+        <figcaption>
+          <div class="top"><b>Permission: it asks before it changes</b><span class="pill built">Studio · steward</span></div>
+          <p>Asked to pause a service, Kosi hands the action to the steward, which shows exactly what will change and waits for Allow once or Refuse.</p>
+          <p class="proves">the yes-before-acting rule is already built in.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Research reach</div>
+  <h2>The top 10 sources Kosika will read</h2>
+  <p>All free, all with open interfaces that allow programs to read them.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Source</th><th>What it covers</th><th>Why it's in</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>OpenAlex</b></td><td>250M+ works, every field</td><td>The open replacement for Google Scholar's index: authors, citations, topics</td></tr>
+      <tr><td>2</td><td><b>Semantic Scholar</b></td><td>200M+ papers, every field</td><td>AI summaries (TLDRs), "influential citations", recommendations</td></tr>
+      <tr><td>3</td><td><b>arXiv</b></td><td>AI, physics, maths, CS, quant-bio</td><td>Newest results first, full text</td></tr>
+      <tr><td>4</td><td><b>PubMed / Europe PMC</b></td><td>Medicine, biology, health</td><td>Peer-reviewed, open full text for millions</td></tr>
+      <tr><td>5</td><td><b>bioRxiv &amp; medRxiv</b></td><td>Biology and medicine preprints</td><td>The newest life-science work</td></tr>
+      <tr><td>6</td><td><b>Crossref</b></td><td>150M+ journal records, every publisher</td><td>Checks that a paper and its DOI are real</td></tr>
+      <tr><td>7</td><td><b>CORE</b></td><td>Open-access papers from university repositories</td><td>Full texts that aren't on arXiv</td></tr>
+      <tr><td>8</td><td><b>DOAJ</b></td><td>Open-access journals, humanities to engineering</td><td>Vetted journals beyond the sciences</td></tr>
+      <tr><td>9</td><td><b>NASA ADS</b></td><td>Astronomy, astrophysics, physics</td><td>The standard for space science (free key)</td></tr>
+      <tr><td>10</td><td><b>Hugging Face Papers</b></td><td>Daily AI papers with code and models</td><td>Which AI ideas come with code to try</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>Google Scholar and Academia.edu:</b> neither offers a public interface, and both forbid automatic reading. Kosika will link you to them, and reach the same papers through OpenAlex and Semantic Scholar, which index them openly.</p>
+</section>
+
+<section>
+  <div class="eyebrow">The road</div>
+  <h2>From here to Kosika everywhere</h2>
+  <ol class="road">
+    <li><span class="dot built built"></span><div><h3>Phone network <span class="pill built">done · PR #5</span></h3><p>Pairing, signed and sealed messages, logs on both sides, asking yes, Android control, Kosika on iPhone.</p></div></li>
+    <li><span class="dot next"></span><div><h3>Relay and handoff <span class="pill next">next</span></h3><p>Devices call out, so any device reaches any other. Start on one device and carry on from another. Shared memory syncs as log lines.</p></div></li>
+    <li><span class="dot next"></span><div><h3>Research proposals <span class="pill next">next</span></h3><p>A daily gather across the 10 sources, typed paper memories with evidence strength, and weekly proposal cards drawn on Designs canvases.</p></div></li>
+    <li><span class="dot later"></span><div><h3>Eyes that see <span class="pill later">later</span></h3><p>A small free vision model for figures and photos, checked by code. Book and art explainers.</p></div></li>
+    <li><span class="dot later"></span><div><h3>Plan language and growing models <span class="pill later">later</span></h3><p>A strict plan language small models can learn, and virtual models trained on Kosika's own approved runs.</p></div></li>
+    <li><span class="dot later"></span><div><h3>Security skills <span class="pill later">later</span></h3><p>Kosi watches its own network: unusual requests, odd times, new devices. It warns you and never acts on its own.</p></div></li>
+  </ol>
+</section>
+
+</div>
+
+<!-- kosika-update-note --><details class="kz-note" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;max-width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#050507;color:#d9d5cc;border:1px solid rgba(245,177,61,.6);border-radius:12px;font:12.5px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 12px;box-shadow:0 0 22px rgba(245,177,61,.18);text-align:left"><summary style="cursor:pointer;color:#f5b13d;font-weight:600;list-style:revert">Update 9 Dec 2026 · what made this page</summary><p style="margin:6px 0 0"><b style="color:#fff">Made by:</b> this vision page is hand-written HTML and JavaScript. The proof wall shows real kos output from 12 Nov 2026.</p><p style="margin:6px 0 0"><b style="color:#fff">Since this page:</b> Eyes: the white chalkboard is the default Designs look (kosika #57) and more diagram shapes draw in it (#105). Research: research mode v2 is in kosika-agents (#29). Brain and models: with Kosika mending small mistakes, a 3B model's 3 Dec answers go from 6 to 14 of 40 specs on replay (kosika #112); the router that tries the small model first and checks it is kosika-agents PR #30, still open. Kosi: Studio's front door and only window (kosika #104, #106, #116, #119).</p><p style="margin:6px 0 0"><b style="color:#fff">Not done or untested:</b> the relay, handoff between devices and synced memory are not built yet. The 14 of 40 is a replay, not a fresh live run.</p></details></body></html>

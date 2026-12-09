@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kosika pages</title>
+<meta name="description" content="Live pages about Kosika: the anatomy body, Kosi on phones, the Brain network, the AI scorecard and Kosika Software. Each says what Kosika made and what is plain JavaScript.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>
+/* VOICE plain, honest notebook of what exists. IDEA a lab's shelf of working models, each tagged.
+   PICTURE the tags themselves: who made what. COLOUR black and white, amber for Kosika's own work.
+   TYPE Figtree from the site. LAYOUT one column of rows, two columns on wide screens. */
+@font-face{font-family:Figtree;src:url(../fonts/Figtree.ttf) format("truetype");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#050507;--ink:#f2efe8;--dim:#a19d94;--line:#24232a;--amber:#f5b13d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+a{color:inherit}
+.home{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--dim);font-size:14px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:18px 0 10px;font-weight:700;text-wrap:balance}
+.lead{color:var(--dim);max-width:62ch;margin:0 0 8px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:14px;margin:18px 0 26px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px;white-space:nowrap}
+.tag.k{border-color:rgba(245,177,61,.7);color:var(--amber)}
+.tag.u{border-style:dashed}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+li a{display:block;height:100%;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s}
+li a:hover,li a:focus-visible{border-color:var(--amber);outline:none}
+li h2{font-size:20px;margin:0 0 4px;font-weight:650}
+li p{margin:0 0 10px;color:var(--dim);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+footer{margin-top:34px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../"><img src="../assets/mark.svg" alt="" width="24" height="24">Kosika</a>
+<h1>Pages: Kosika, working</h1>
+<p class="lead">Live pages from Kosika's development, as of 9 December 2026. Each one has a small note in its corner that says what Kosika made, what is plain JavaScript, and what is not done or untested.</p>
+<div class="key"><span><span class="tag k">Kosika</span> computed or drawn by Kosika</span><span><span class="tag">JavaScript</span> drawn or explained by hand-written page code</span><span><span class="tag u">snapshot</span> real data from one day; it does not update</span></div>
+<ul>
+<li><a href="anatomy/"><h2>Kosika Anatomy</h2><p>A 3D body you can turn and look inside: skin, muscles, bones and organs, placed and checked by Kosika.</p><div class="tags"><span class="tag k">Kosika: shapes and checks</span><span class="tag">JavaScript: WebGL drawing</span></div></a></li>
+<li><a href="kiran-looks-up/"><h2>Kiran looks up</h2><p>Kosika Software's first short: a figure walks in, stops and looks up at a comet.</p><div class="tags"><span class="tag k">Kosika: scene and moves</span><span class="tag">JavaScript: viewport</span></div></a></li>
+<li><a href="software-readiness/"><h2>Kosika Software readiness</h2><p>What it took to make one second of walking in Kosika, and what a film still needs.</p><div class="tags"><span class="tag k">Kosika: the walk test</span><span class="tag">JavaScript: page</span><span class="tag u">snapshot 1 Dec</span></div></a></li>
+<li><a href="ai-scorecard/"><h2>Kosika AI scorecard</h2><p>The same 20 asks, judged by code on a laptop with free models. Overclaims counted.</p><div class="tags"><span class="tag k">Kosika: real runs</span><span class="tag u">snapshot 25 Nov</span></div></a></li>
+<li><a href="phones/"><h2>How Kosika reaches your phone</h2><p>Pairing, signed messages and asking yes, step by step, and how an agent uses the same road.</p><div class="tags"><span class="tag">JavaScript: explainer</span><span class="tag k">Kosika: real kos runs</span></div></a></li>
+<li><a href="everywhere/"><h2>Kosika everywhere</h2><p>One Kosika on every device: network, eyes, research and its own models, with proof pictures.</p><div class="tags"><span class="tag">JavaScript: page</span><span class="tag k">Kosika: the pictures</span></div></a></li>
+<li><a href="brain-network/"><h2>Kosika Brain network</h2><p>18 real episodes as neurons around the Brain's timeline: green passed, red failed, amber unchecked.</p><div class="tags"><span class="tag k">Kosika: layout</span><span class="tag">JavaScript: motion</span><span class="tag u">snapshot 18 Nov</span></div></a></li>
+<li><a href="platform-network/"><h2>The platform as a network</h2><p>Kosika's parts as 14 neurons on an isometric floor, with signals running along the links.</p><div class="tags"><span class="tag k">Kosika: layout</span><span class="tag">JavaScript: motion</span><span class="tag u">snapshot 19 Nov</span></div></a></li>
+</ul>
+<footer>More drawings are in the <a href="../gallery/">gallery</a>. Source: <a href="https://github.com/blackhole8080-darkmatter/kosika">kosika</a>.</footer>
+</main>
+</body>
+</html>
