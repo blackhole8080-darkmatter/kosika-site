@@ -128,3 +128,7 @@ Build and try it on a laptop:
 
     KOSIKA=../kosika DESIGNS=../kosika-designs app/build.sh
     python -m http.server 8765      # then open http://localhost:8765/app/
+
+## Kosi's orb (orb.html)
+
+`orb.html` is Kosi's orb page from Kosika Studio (kosika `examples/front_door/kosi_kosika.html`), built by `build.sh`. The orb's body is computed by Kosika in the page. Each ask runs the front door's own Kosika programs (`front_door.kos` plans, then `front_designs.kos`, `front_code.kos` or `front_caps.kos` does the step) in this app's engine worker, on the phone, with no server. `orb-shim.js` stands in for Studio's server. Research needs Studio on the laptop, so here it shows as not connected.
